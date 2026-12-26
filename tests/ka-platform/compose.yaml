@@ -1,0 +1,41 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: qa-local-only
+      MARIADB_DATABASE: wordpress
+    volumes:
+      - ${IO_QA_RUNTIME}/db:/var/lib/mysql
+    networks: [isolated]
+  wordpress:
+    image: wordpress:6.8.3-php8.2-apache
+    environment: &wordpress
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: root
+      WORDPRESS_DB_PASSWORD: qa-local-only
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_CONFIG_EXTRA: define('DISABLE_WP_CRON', true); define('WP_HTTP_BLOCK_EXTERNAL', true);
+    volumes:
+      - core:/var/www/html
+      - ${IO_QA_CHECKS}/offline.php:/var/www/html/wp-content/mu-plugins/offline.php:ro
+    networks: [isolated]
+  cli:
+    image: wordpress:cli-php8.2
+    user: '0:0'
+    environment: *wordpress
+    volumes:
+      - core:/var/www/html
+      - ${IO_QA_CHECKS}/offline.php:/var/www/html/wp-content/mu-plugins/offline.php:ro
+      - ${IO_QA_PACKAGES}:/packages:ro
+      - ${IO_QA_CHECKS}:/checks:ro
+      - ${IO_QA_PRIVATE}:/private:ro
+      - ${IO_QA_SDK}:/sdk:ro
+    networks: [isolated]
+networks:
+  isolated:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${IO_QA_SUBNET:?Select an unused local QA subnet}
+volumes:
+  core:
