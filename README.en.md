@@ -4,9 +4,9 @@
 
 A lightweight editorial WordPress theme by **Kirill Aleksandrov** for personal blogs and technology publications.
 
-**Free 1.15.0-rc.1: unpublished local candidate** · declared minimums WordPress 6.5+ and PHP 8.1+ · GPL-2.0-or-later
+**Free 1.15.0** · WordPress 6.5+ · PHP 8.1+ · GPL-2.0-or-later
 
-This candidate reduces visual noise, improves long-form rhythm, touch controls, keyboard submenu access and reduced-motion support. Owner palettes and settings remain intact. Live search rejects oversized and invalid inputs before querying WordPress. Free still requires neither Pro nor a license server connection. The complete compatibility matrix is not yet verified; this is not a stable release.
+This release refines editorial layouts, long-form rhythm, touch controls, keyboard submenu access and reduced-motion support. Owner palettes and settings remain intact. Live search rejects oversized and invalid inputs before querying WordPress. Free requires neither Pro nor a license server connection. Installation was tested on selected combinations of WordPress 6.5–7.2 and PHP 8.1–8.6.
 
 **Free 1.14.2 / Pro 1.11.0 release, November 8, 2026:** Free fixes external CAPTCHA host validation for allowed site addresses with or without www, including nonstandard ports. The separate Pro plugin replaces the avatar generator with a built-in gallery of 72 local SVG characters, collection filters, dark/mobile layouts and a signed-in header avatar. Existing WebP avatars, settings and consents are preserved. Pro code and ZIP files remain private.
 
@@ -24,7 +24,7 @@ This candidate reduces visual noise, improves long-form rhythm, touch controls, 
 
 ## Download and Install
 
-Download the installable `ioblog-editorial-1.14.2.zip` from [GitHub Releases](https://github.com/acidtmn/ioblog-editorial/releases/tag/v1.14.2), not the automatically generated source archive. The release ZIP has the correct `ioblog-editorial/` root directory. Verify SHA-256 with `SHA256SUMS.txt`.
+Download the installable `ioblog-editorial-1.15.0.zip` from [GitHub Releases](https://github.com/acidtmn/ioblog-editorial/releases/tag/v1.15.0), not the automatically generated source archive. The release ZIP has the correct `ioblog-editorial/` root directory. Verify SHA-256 with `SHA256SUMS.txt`.
 
 In WordPress open **Appearance → Themes → Add New → Upload Theme**, install the ZIP and activate it. Then open **IO Blog** in the main dashboard menu. Configure the homepage, reading layout, search and comments; assign Primary and Footer menus. Set your logo and Site Icon in **Appearance → Customize → Site Identity**.
 

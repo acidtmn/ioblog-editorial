@@ -1,9 +1,9 @@
 === IO Blog Editorial ===
 Contributors: kirillaleksandrov
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.15.0-rc.1
+Stable tag: 1.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, news, two-columns, right-sidebar, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready
@@ -149,6 +149,11 @@ Yes. Upload a featured image in the post editor. It automatically replaces the g
 Use the bundled POT file with Poedit, Loco Translate, or the WordPress i18n tools. Save compiled translations with the `ioblog-editorial` text domain.
 
 == Changelog ==
+
+= 1.15.0 =
+* Refined editorial layouts and long-form reading, touch targets, keyboard submenus and reduced motion.
+* Bound live-search input before querying WordPress; kept owner palettes, typography and settings intact.
+* Tested installation on WordPress 6.5 through 7.2 and PHP 8.1 through 8.6 in the documented matrix.
 
 = 1.14.2 =
 Fixed external CAPTCHA host validation for configured site addresses with or without www and nonstandard ports. The allowed-host check remains mandatory; settings and existing content are unchanged. Updated the shared translation catalog and paired Pro 1.11.0 documentation.
