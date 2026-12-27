@@ -1,6 +1,6 @@
 <?php
 // Проверяем реальную установленную тему, не меняя содержимое её пакета.
-if ( ! defined( 'DISABLE_WP_CRON' ) || ! DISABLE_WP_CRON || home_url() !== 'http://localhost' ) { throw new RuntimeException( 'Isolated QA only' ); }
+if ( ! defined( 'DISABLE_WP_CRON' ) || ! DISABLE_WP_CRON || ! defined( 'WP_HTTP_BLOCK_EXTERNAL' ) || ! WP_HTTP_BLOCK_EXTERNAL || ! in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'localhost', '127.0.0.1', '[::1]' ), true ) ) { throw new RuntimeException( 'Isolated QA only' ); }
 if ( wp_get_theme()->get( 'Version' ) !== $args[0] ) { throw new RuntimeException( 'Theme version mismatch' ); }
 $pro = $args[1] !== 'none';
 if ( ioblog_has_pro() !== $pro ) { throw new RuntimeException( 'Free/Pro composition mismatch' ); }

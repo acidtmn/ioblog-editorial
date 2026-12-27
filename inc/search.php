@@ -34,9 +34,13 @@ function ioblog_search_item( $post_id ) {
  * @return array<int, array<string, string|int>>
  */
 function ioblog_live_search_results( $search_term ) {
+	// Bound work before passing public input to WordPress search, including non-AJAX callers.
+	if ( ! is_string( $search_term ) || strlen( $search_term ) > 800 ) {
+		return array();
+	}
 	$length = function_exists( 'mb_strlen' ) ? mb_strlen( $search_term ) : strlen( $search_term );
 	$minimum = (int) ioblog_get_setting( 'search_min_chars' );
-	if ( $length < $minimum ) {
+	if ( $length < $minimum || $length > 200 ) {
 		return array();
 	}
 
@@ -62,7 +66,12 @@ function ioblog_live_search_results( $search_term ) {
  * @return void
  */
 function ioblog_ajax_search() {
-	$search_term = isset( $_GET['q'] ) ? sanitize_text_field( wp_unslash( $_GET['q'] ) ) : '';
+	$raw = $_GET['q'] ?? '';
+	if ( ! is_string( $raw ) || strlen( $raw ) > 800 ) {
+		wp_send_json( array( 'items' => array() ) );
+		return;
+	}
+	$search_term = sanitize_text_field( wp_unslash( $raw ) );
 	wp_send_json( array( 'items' => ioblog_live_search_results( trim( $search_term ) ) ) );
 }
 add_action( 'wp_ajax_ioblog_live_search', 'ioblog_ajax_search' );
