@@ -1,5 +1,6 @@
-param([string]$Runtime, [string]$Packages, [string]$PrivateChecks, [string]$Sdk, [string]$Subnet, [string]$BaseUrl, [string]$UISession, [string]$CandidateVersion, [string]$CandidateProVersion)
+param([string]$Runtime, [string]$Packages, [string]$PrivateChecks, [string]$Sdk, [string]$Subnet, [string]$BaseUrl, [string]$UISession, [string]$CandidateVersion, [string]$CandidateProVersion, [string]$ProjectName = 'ioblog-ka-isolated')
 $ErrorActionPreference = 'Stop'
+if ($ProjectName -cnotmatch '^[a-z0-9][a-z0-9_-]{0,62}$') { throw 'Invalid isolated Compose project name' }
 $env:IO_QA_RUNTIME=$Runtime
 $env:IO_QA_PACKAGES=$Packages
 $env:IO_QA_CHECKS=$PSScriptRoot
@@ -38,7 +39,7 @@ function Test-PublicUI([string]$variant) {
     }
 }
 function WP([string[]]$Arguments) {
-    $output=& docker compose -p ioblog-ka-isolated -f $compose run --rm -T cli wp @Arguments --allow-root
+    $output=& docker compose -p $ProjectName -f $compose run --rm -T cli wp @Arguments --allow-root
     if($LASTEXITCODE -ne 0){throw "WordPress QA failed: $($Arguments[0])"}
     return ($output -join "`n")
 }
