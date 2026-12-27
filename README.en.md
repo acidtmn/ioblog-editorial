@@ -4,7 +4,9 @@
 
 A lightweight editorial WordPress theme by **Kirill Aleksandrov** for personal blogs and technology publications.
 
-**Free 1.14.2** · WordPress 6.5+ · PHP 8.1+ · GPL-2.0-or-later
+**Free 1.15.0-rc.1: unpublished local candidate** · declared minimums WordPress 6.5+ and PHP 8.1+ · GPL-2.0-or-later
+
+This candidate reduces visual noise, improves long-form rhythm, touch controls, keyboard submenu access and reduced-motion support. Owner palettes and settings remain intact. Live search rejects oversized and invalid inputs before querying WordPress. Free still requires neither Pro nor a license server connection. The complete compatibility matrix is not yet verified; this is not a stable release.
 
 **Free 1.14.2 / Pro 1.11.0 release, November 8, 2026:** Free fixes external CAPTCHA host validation for allowed site addresses with or without www, including nonstandard ports. The separate Pro plugin replaces the avatar generator with a built-in gallery of 72 local SVG characters, collection filters, dark/mobile layouts and a signed-in header avatar. Existing WebP avatars, settings and consents are preserved. Pro code and ZIP files remain private.
 

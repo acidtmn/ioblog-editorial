@@ -35,6 +35,7 @@ function ioblog_enqueue_assets() {
 		'ioblog-dark'       => 'assets/css/dark.css',
 		'ioblog-responsive' => 'assets/css/responsive.css',
 		'ioblog-navigation' => 'assets/css/navigation.css',
+		'ioblog-editorial'  => 'assets/css/editorial.css',
 	);
 	$dependency = array();
 
